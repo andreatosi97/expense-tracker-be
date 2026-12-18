@@ -8,4 +8,4 @@ spring:
     driver-class-name: org.postgresql.Driver
 
 jwt:
-    secret: ${JWT_SECRET_KEY}
+  secret: ${JWT_SECRET_KEY}
