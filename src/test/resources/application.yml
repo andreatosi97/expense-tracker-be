@@ -1,2 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: create-drop
+
 jwt:
-    secret: test-secret-key-for-jwt-util-bean-creation
+  secret: test-secret-key-for-jwt-util-bean-creation
