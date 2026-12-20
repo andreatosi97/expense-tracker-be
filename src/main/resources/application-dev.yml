@@ -3,3 +3,7 @@ spring:
     url: jdbc:postgresql://localhost:5432/expense_tracker_dev # connection-type:db-type//host:port/db-name
     username: expense_tracker_dev_user
     password: ${DB_PWD}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop
