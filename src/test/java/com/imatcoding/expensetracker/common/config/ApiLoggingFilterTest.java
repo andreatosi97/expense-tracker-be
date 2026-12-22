@@ -87,6 +87,30 @@ class ApiLoggingFilterTest {
     }
 
     @Test
+    void doFilterInternal_masksBodyOnSensitiveEndpoint() throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest("POST",
+                "/api/auth/login");
+        request.setContent("{\"username\":\"bob\",\"password\":\"secret\"}".getBytes(StandardCharsets.UTF_8));
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain chain = (req, res) -> {
+            req.getInputStream().readAllBytes();
+            ((HttpServletResponse) res).setStatus(201);
+            res.getWriter().write("{\"id\":1}");
+        };
+
+        filter.doFilter(request, response, chain);
+
+        List<String> logs = appender.list.stream()
+                .map(ILoggingEvent::getFormattedMessage).toList();
+        assertThat(logs)
+                .anySatisfy(m -> assertThat(m)
+                        .contains("REQ POST /api/auth/login")
+                        .contains("***"))
+                .noneSatisfy(m -> assertThat(m)
+                        .contains("secret"));
+    }
+
+    @Test
     void doFilterInternal_notFilteringNonApi() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest("GET",
                 "/non-api");
