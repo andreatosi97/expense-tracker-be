@@ -1,9 +1,12 @@
 package com.imatcoding.expensetracker.features.user;
 
-import com.imatcoding.expensetracker.features.user.model.entity.User;
+import com.imatcoding.expensetracker.features.user.model.entity.UserEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface UserRepository extends JpaRepository<User, Long> {
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<UserEntity, Long> {
 
     boolean existsByUsername(String username);
+    Optional<UserEntity> findByUsername(String username);
 }

@@ -4,7 +4,7 @@ import com.imatcoding.expensetracker.common.constants.EndpointConstants;
 import com.imatcoding.expensetracker.common.model.ApiResult;
 import com.imatcoding.expensetracker.features.user.model.dto.CreateUserIn;
 import com.imatcoding.expensetracker.features.user.model.dto.CreateUserOut;
-import com.imatcoding.expensetracker.features.user.model.entity.User;
+import com.imatcoding.expensetracker.features.user.model.entity.UserEntity;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -27,7 +27,7 @@ public class UserController {
     @PostMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResult<CreateUserOut> create(@Valid @RequestBody CreateUserIn input) {
-        User user = userService.create(input.username(), input.password());
+        UserEntity user = userService.create(input.username(), input.password());
         return new ApiResult<>(
                 new CreateUserOut(user.getId(), user.getUsername())
         );

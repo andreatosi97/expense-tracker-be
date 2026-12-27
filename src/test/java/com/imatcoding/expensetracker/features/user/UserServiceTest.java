@@ -2,7 +2,7 @@ package com.imatcoding.expensetracker.features.user;
 
 import com.imatcoding.expensetracker.common.exception.BusinessException;
 import com.imatcoding.expensetracker.features.user.fixture.UserFixture;
-import com.imatcoding.expensetracker.features.user.model.entity.User;
+import com.imatcoding.expensetracker.features.user.model.entity.UserEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -33,17 +33,17 @@ class UserServiceTest {
     @Test
     void create_returnsSavedUserWhenUsernameAvailable() {
         when(userRepository.existsByUsername(UserFixture.USERNAME)).thenReturn(false);
-        when(passwordEncoder.encode(UserFixture.PASSWORD)).thenReturn("hashed");
+        when(passwordEncoder.encode(UserFixture.PASSWORD)).thenReturn(UserFixture.HASHED_PASSWORD);
 
-        User saved = new User(UserFixture.USERNAME, "hashed");
+        UserEntity saved = new UserEntity(UserFixture.USERNAME, UserFixture.HASHED_PASSWORD);
         saved.setId(1L);
-        when(userRepository.save(any(User.class))).thenReturn(saved);
+        when(userRepository.save(any(UserEntity.class))).thenReturn(saved);
 
-        User result = userService.create(UserFixture.USERNAME, UserFixture.PASSWORD);
+        UserEntity result = userService.create(UserFixture.USERNAME, UserFixture.PASSWORD);
 
         assertThat(result).isSameAs(saved);
         verify(passwordEncoder).encode(UserFixture.PASSWORD);
-        verify(userRepository).save(any(User.class));
+        verify(userRepository).save(any(UserEntity.class));
     }
 
     @Test
