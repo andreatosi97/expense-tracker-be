@@ -31,7 +31,8 @@ public class ApiLoggingFilter extends OncePerRequestFilter {
     private static final int MAX = 10_000;
 
     private static final List<String> BODY_BLACKLIST = List.of(
-            EndpointConstants.AUTH_ENDPOINT + EndpointConstants.ALL_PATHS
+            EndpointConstants.AUTH_ENDPOINT + EndpointConstants.ALL_PATHS,
+            EndpointConstants.USER_ENDPOINT
     );
 
     private static final AntPathMatcher PATH_MATCHER = new AntPathMatcher();

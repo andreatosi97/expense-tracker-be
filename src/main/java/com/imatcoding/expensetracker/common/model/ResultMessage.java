@@ -14,7 +14,6 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 public class ResultMessage {
-    private long code = 0;
     private MessageSeverity severity =  MessageSeverity.ERROR;
     private String text;
     private List<String> relatedFields = new ArrayList<>();

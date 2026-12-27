@@ -7,8 +7,8 @@ public final class EndpointConstants {
     }
 
     public static final String ALL_PATHS  = "/**";
-
     public static final String BASE_ENDPOINT = "/api";
 
     public static final String AUTH_ENDPOINT = BASE_ENDPOINT + "/auth";
+    public static final String USER_ENDPOINT = BASE_ENDPOINT + "/users";
 }
