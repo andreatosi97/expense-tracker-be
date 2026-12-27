@@ -17,6 +17,7 @@ public class AuthService {
         this.jwtUtil = jwtUtil;
     }
 
+
     public String login(String username, String password) {
         Authentication auth = new UsernamePasswordAuthenticationToken(username, password);
         authConfig.getAuthenticationManager().authenticate(auth);

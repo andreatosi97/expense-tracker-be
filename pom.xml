@@ -16,7 +16,7 @@
 
 	<!-- Coordinates of the project -->
 	<groupId>com.imatcoding</groupId> <!-- Identifier of the organization -->
-	<artifactId>expense-tracker</artifactId> <!-- Name of the primary artifact being generated -->
+	<artifactId>expense-tracker-be</artifactId> <!-- Name of the primary artifact being generated -->
 	<version>0.0.1-SNAPSHOT</version>
 
 	<name>Expense Tracker</name>

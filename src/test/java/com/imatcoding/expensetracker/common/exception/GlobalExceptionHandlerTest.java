@@ -3,6 +3,7 @@ package com.imatcoding.expensetracker.common.exception;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.test.web.servlet.MockMvc;
@@ -31,6 +32,11 @@ class GlobalExceptionHandlerTest {
         void auth() {
             throw new BadCredentialsException("BadCredentialsException msg");
         }
+
+        @GetMapping("/business-exception")
+        void business() {
+            throw new BusinessException(HttpStatus.CONFLICT, "Username already taken");
+        }
     }
 
     // SETUP
@@ -58,5 +64,12 @@ class GlobalExceptionHandlerTest {
         mockMvc.perform(get("/test/auth-exception"))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.messages[0].text").value("BadCredentialsException msg"));
+    }
+
+    @Test
+    void handleBusinessException_returnsConflict() throws Exception {
+        mockMvc.perform(get("/test/business-exception"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.messages[0].text").value("Username already taken"));
     }
 }
