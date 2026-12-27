@@ -6,6 +6,7 @@ public class UserFixture {
 
     public static final String USERNAME = "test-user";
     public static final String PASSWORD = "test-password";
+    public static final String HASHED_PASSWORD = "hashed-password";
 
     private UserFixture() {
         throw new UnsupportedOperationException("This class cannot be instantiated");

@@ -5,7 +5,7 @@ import com.imatcoding.expensetracker.common.config.SecurityConfig;
 import com.imatcoding.expensetracker.common.constants.EndpointConstants;
 import com.imatcoding.expensetracker.features.user.fixture.UserFixture;
 import com.imatcoding.expensetracker.features.user.model.dto.CreateUserIn;
-import com.imatcoding.expensetracker.features.user.model.entity.User;
+import com.imatcoding.expensetracker.features.user.model.entity.UserEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -40,7 +40,7 @@ class UserControllerTest {
 
     @Test
     void create_returnsCreatedWhenInputValid() throws Exception {
-        User user = new User(UserFixture.USERNAME, "hash");
+        UserEntity user = new UserEntity(UserFixture.USERNAME, UserFixture.HASHED_PASSWORD);
         user.setId(1L);
         when(userService.create(UserFixture.USERNAME, UserFixture.PASSWORD)).thenReturn(user);
 

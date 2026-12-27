@@ -11,7 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Entity // Maps the class to a database table
 @Table(name = "users")
-public class User {
+public class UserEntity {
 
     @Id // Primary key
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,7 +25,7 @@ public class User {
     @Column(name = "pwd_hash", nullable = false, length = 100)
     private String passwordHash;
 
-    public User(String username, String passwordHash) {
+    public UserEntity(String username, String passwordHash) {
         this.username = username;
         this.passwordHash = passwordHash;
     }
